@@ -1,92 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="B Shanmukha Narasimha - B.Tech ECE VLSI Student Portfolio">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>B Shanmukha Narasimha | Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #050608;
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 6, 8, 0.96);
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d9ff;
+        }
+
+        /* COMMON */
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 45px;
+            color: #00d9ff;
+            margin-bottom: 10px;
+        }
+
+        .line {
+            width: 65px;
+            height: 4px;
+            background: #00d9ff;
+            margin: auto;
+            border-radius: 5px;
+        }
+
+        /* HOME */
+        #home {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero {
+            max-width: 900px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #00d9ff;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.25);
+            margin-bottom: 25px;
+        }
+
+        .hello {
+            color: #00d9ff;
+            letter-spacing: 5px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: #00d9ff;
+        }
+
+        .hero h3 {
+            font-size: 25px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 7px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #00d9ff;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn.primary {
+            background: #00d9ff;
+            color: #000;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.25);
+        }
+
+        /* ABOUT */
+        .about-box {
+            max-width: 1000px;
+            margin: auto;
+            background: #0c0f13;
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .about-box p {
+            color: #ccc;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* EDUCATION */
+        .education-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .education-card {
+            background: #0c0f13;
+            border: 1px solid #252525;
+            border-left: 5px solid #00d9ff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .education-card h3 {
+            color: #00d9ff;
+            font-size: 22px;
+        }
+
+        .education-card h4 {
+            margin: 5px 0;
+            font-size: 18px;
+        }
+
+        .education-card p {
+            color: #aaa;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: #0c0f13;
+            border: 1px solid #252525;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .skill-card h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .skill-card p {
+            color: #ccc;
+            font-size: 17px;
+        }
+
+        /* EXPERIENCE */
+        .experience-card {
+            max-width: 950px;
+            margin: auto;
+            background: #0c0f13;
+            border: 1px solid #252525;
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .experience-card h3 {
+            color: #00d9ff;
+            font-size: 25px;
+        }
+
+        .experience-card h4 {
+            margin: 5px 0 15px;
+            color: #ddd;
+        }
+
+        .experience-card ul {
+            padding-left: 25px;
+            color: #bbb;
+        }
+
+        /* CERTIFICATES */
+        .certificates-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .certificate-card {
+            background: #0c0f13;
+            border: 1px solid #333;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-7px);
+            border-color: #00d9ff;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.12);
+        }
+
+        .certificate-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .certificate-info {
+            padding: 20px;
+        }
+
+        .certificate-info h3 {
+            color: #00d9ff;
+            margin-bottom: 5px;
+        }
+
+        .certificate-info p {
+            color: #aaa;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #0c0f13;
+            border: 1px solid #333;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #00d9ff;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            color: #00d9ff;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid #00d9ff;
+            color: #00d9ff;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin: 3px;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .achievement {
+            background: #0c0f13;
+            border: 1px solid #252525;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 18px;
+        }
+
+        .achievement h3 {
+            color: #00d9ff;
+        }
+
+        .achievement p {
+            color: #bbb;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            background: #0c0f13;
+            border: 1px solid #252525;
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .contact-box p {
+            color: #ccc;
+            font-size: 18px;
+            margin: 12px;
+        }
+
+        .contact-box a {
+            color: #00d9ff;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #222;
+            color: #888;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .certificates-grid,
+            .projects-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 65px 5%;
+            }
+
+            .section-title h2 {
+                font-size: 35px;
+            }
+
+            .certificates-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .profile-img {
+                width: 145px;
+                height: 145px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">SHANMUKHA</div>
 
-<header class="navbar">
-
-    <div class="logo">
-        SHANMUKHA
-    </div>
-
-    <nav id="navMenu">
-
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact">Contact</a>
-
-    </nav>
-
-    <div class="menu-btn" onclick="toggleMenu()">
-        ☰
-    </div>
-
-</header>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
 
 
-<!-- ================= HOME ================= -->
+<!-- HOME -->
+<section id="home">
 
-<section id="home" class="home">
+    <div class="hero">
 
-    <div class="home-content">
+        <!-- YOUR PROFILE IMAGE -->
+        <img src="profile.jpg"
+             alt="B Shanmukha Narasimha"
+             class="profile-img">
 
-        <div class="profile-container">
+        <div class="hello">HELLO, I'M</div>
 
-            <img
-                src="images/profile.jpg"
-                alt="B Shanmukha Narasimha"
-                class="profile-image"
-            >
+        <h1>B Shanmukha <span>Narasimha</span></h1>
 
-        </div>
+        <h3>B.Tech ECE (VLSI) Student</h3>
 
-        <p class="hello">
-            HELLO, I'M
-        </p>
-
-        <h1>
-            B Shanmukha Narasimha
-        </h1>
-
-        <h2>
-            B.Tech ECE (VLSI) Student
-        </h2>
-
-        <p class="home-description">
+        <p>
             Electronics • VLSI • Digital Systems • Embedded Technology
         </p>
 
-        <div class="home-buttons">
-
-            <a href="#projects" class="btn primary">
-                View My Projects
-            </a>
-
-            <a href="#contact" class="btn secondary">
-                Contact Me
-            </a>
-
+        <div class="buttons">
+            <a href="#projects" class="btn primary">View My Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
         </div>
 
     </div>
@@ -94,81 +506,64 @@
 </section>
 
 
-<!-- ================= ABOUT ================= -->
-
-<section id="about" class="section about">
+<!-- ABOUT -->
+<section id="about">
 
     <div class="section-title">
-
         <h2>About Me</h2>
+        <div class="line"></div>
+    </div>
 
-        <div class="underline"></div>
+    <div class="about-box">
+
+        <p>
+            Hi, I'm <strong>B Shanmukha Narasimha</strong>, a B.Tech student
+            specializing in Electronics and Communication Engineering with
+            a focus on VLSI Design and Technology.
+        </p>
+
+        <p>
+            I am interested in electronics, digital systems, VLSI,
+            embedded technology and programming. I enjoy learning new
+            technologies and building practical projects.
+        </p>
+
+        <p>
+            My goal is to develop strong technical skills and grow into
+            a skilled VLSI Design Engineer.
+        </p>
 
     </div>
 
-    <div class="about-container">
+</section>
 
-        <div class="about-text">
 
-            <h3>
-                B.Tech ECE (VLSI) Student
-            </h3>
+<!-- EDUCATION -->
+<section id="education">
 
-            <p>
-                I am B Shanmukha Narasimha, currently pursuing my
-                second year of B.Tech in Electronics and Communication
-                Engineering with a specialization in VLSI at Lovely
-                Professional University.
-            </p>
+    <div class="section-title">
+        <h2>Education</h2>
+        <div class="line"></div>
+    </div>
 
-            <p>
-                My academic program has a VLSI-focused industry
-                collaboration with Truechip, giving me an opportunity
-                to explore digital design, verification and
-                semiconductor-related technologies.
-            </p>
+    <div class="education-container">
 
-            <p>
-                I am from Hyderabad, Telangana, and I enjoy learning
-                about electronics, digital systems, embedded technology,
-                programming and VLSI.
-            </p>
-
-            <p>
-                I like building practical projects that combine
-                hardware and software and help me understand how
-                real-world systems work.
-            </p>
-
+        <div class="education-card">
+            <h3>B.Tech – ECE (VLSI Design and Technology)</h3>
+            <h4>Lovely Professional University, Punjab</h4>
+            <p>2025 – Present</p>
+            <p><strong>CGPA: 7.7</strong></p>
         </div>
 
-        <div class="about-box">
+        <div class="education-card">
+            <h3>Intermediate – MPC</h3>
+            <h4>Narayana Junior College, Hyderabad, Telangana</h4>
+            <p>Completed before B.Tech</p>
+        </div>
 
-            <div class="info-item">
-                <span>Education</span>
-                <strong>B.Tech ECE (VLSI)</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Year</span>
-                <strong>2nd Year</strong>
-            </div>
-
-            <div class="info-item">
-                <span>University</span>
-                <strong>Lovely Professional University</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Industry Tie-up</span>
-                <strong>Truechip</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Location</span>
-                <strong>Hyderabad, Telangana</strong>
-            </div>
-
+        <div class="education-card">
+            <h3>School Education</h3>
+            <h4>SR DIGI High School, Hyderabad, Telangana</h4>
         </div>
 
     </div>
@@ -176,113 +571,44 @@
 </section>
 
 
-<!-- ================= SKILLS ================= -->
-
-<section id="skills" class="section skills">
+<!-- SKILLS -->
+<section id="skills">
 
     <div class="section-title">
-
         <h2>My Skills</h2>
-
-        <div class="underline"></div>
-
+        <div class="line"></div>
     </div>
 
+    <div class="skills-grid">
 
-    <div class="skills-wrapper">
-
-        <!-- Technical Skills -->
-
-        <div class="skill-box">
-
-            <h3>
-                Technical Skills
-            </h3>
-
-            <div class="skill-list">
-
-                <div class="skill">
-                    <span>C++</span>
-                    <div class="skill-bar">
-                        <div style="width: 75%"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Python</span>
-                    <div class="skill-bar">
-                        <div style="width: 70%"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>HTML / CSS</span>
-                    <div class="skill-bar">
-                        <div style="width: 75%"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Digital Electronics</span>
-                    <div class="skill-bar">
-                        <div style="width: 80%"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Verilog</span>
-                    <div class="skill-bar">
-                        <div style="width: 70%"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>FPGA</span>
-                    <div class="skill-bar">
-                        <div style="width: 65%"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Embedded Systems</span>
-                    <div class="skill-bar">
-                        <div style="width: 70%"></div>
-                    </div>
-                </div>
-
-            </div>
-
+        <div class="skill-card">
+            <h3>Programming Skills</h3>
+            <p>C, C++, Python, JavaScript, HTML, CSS</p>
         </div>
 
+        <div class="skill-card">
+            <h3>VLSI & Electronics</h3>
+            <p>
+                Digital Electronics, Digital Systems,
+                VLSI Fundamentals, Circuit Design,
+                Embedded Systems
+            </p>
+        </div>
 
-        <!-- Soft Skills -->
+        <div class="skill-card">
+            <h3>Tools & Platforms</h3>
+            <p>
+                Proteus, Tinkercad, GitHub, GitHub Actions,
+                Linux, Adobe Photoshop
+            </p>
+        </div>
 
-        <div class="skill-box soft-skills">
-
-            <h3>
-                Soft Skills
-            </h3>
-
-            <div class="soft-skill-list">
-
-                <div class="soft-skill">
-                    <span>Leadership and Influence</span>
-                </div>
-
-                <div class="soft-skill">
-                    <span>Problem-Solving and Critical Thinking</span>
-                </div>
-
-                <div class="soft-skill">
-                    <span>Collaboration and Teamwork</span>
-                </div>
-
-                <div class="soft-skill">
-                    <span>Communication</span>
-                </div>
-
-            </div>
-
+        <div class="skill-card">
+            <h3>Soft Skills</h3>
+            <p>
+                Problem Solving, Teamwork, Leadership,
+                Adaptability, Quick Learning, Time Management
+            </p>
         </div>
 
     </div>
@@ -290,74 +616,24 @@
 </section>
 
 
-<!-- ================= EXPERIENCE ================= -->
-
-<section id="experience" class="section experience">
+<!-- EXPERIENCE -->
+<section id="experience">
 
     <div class="section-title">
-
         <h2>Experience</h2>
-
-        <div class="underline"></div>
-
+        <div class="line"></div>
     </div>
-
 
     <div class="experience-card">
 
-        <div class="experience-heading">
+        <h3>Technical Marathon</h3>
 
-            <div>
-
-                <h3>
-                    Community Service & Volunteer Internship
-                </h3>
-
-                <h4>
-                    White Volunteer's Foundation
-                </h4>
-
-            </div>
-
-            <span class="experience-date">
-                June 2026 – July 2026
-            </span>
-
-        </div>
-
-
-        <p>
-            Completed more than 120 hours of voluntary community
-            service with White Volunteer's Foundation.
-        </p>
+        <h4>Lovely Professional University</h4>
 
         <ul>
-
-            <li>
-                Participated in child welfare and community
-                development initiatives.
-            </li>
-
-            <li>
-                Supported child education through tutoring,
-                educational activities and academic assistance.
-            </li>
-
-            <li>
-                Assisted with social media marketing and digital
-                content activities.
-            </li>
-
-            <li>
-                Supported donor management, communication and
-                fundraising-related activities.
-            </li>
-
-            <li>
-                Participated in community-oriented programs and
-                service activities.
-            </li>
-
+            <li>Participated in Techmarathon conducted by Lovely Professional University.</li>
+            <li>Worked as part of a technical team and gained practical problem-solving experience.</li>
+            <li>Improved teamwork, creativity and technical thinking.</li>
         </ul>
 
     </div>
@@ -365,101 +641,50 @@
 </section>
 
 
-<!-- ================= CERTIFICATES ================= -->
-
-<section id="certificates" class="section certificates">
+<!-- CERTIFICATES -->
+<section id="certificates">
 
     <div class="section-title">
-
-        <h2>Certificates</h2>
-
-        <div class="underline"></div>
-
+        <h2>My Certificates</h2>
+        <div class="line"></div>
     </div>
 
-
-    <div class="certificate-container">
-
-
-        <!-- Certificate 1 -->
+    <div class="certificates-grid">
 
         <div class="certificate-card">
 
-            <div class="certificate-image">
+            <img src="certificate1.jpg"
+                 alt="Certificate 1">
 
-                <img
-                    src="images/certificate1.jpg"
-                    alt="NPTEL Digital Electronics Certificate"
-                >
-
-            </div>
-
-            <div class="certificate-content">
-
-                <h3>
-                    Digital Electronics
-                </h3>
-
-                <p>
-                    NPTEL
-                </p>
-
+            <div class="certificate-info">
+                <h3>Digital Electronic Circuits</h3>
+                <p>NPTEL Online Certification</p>
             </div>
 
         </div>
 
 
-        <!-- Certificate 2 -->
-
         <div class="certificate-card">
 
-            <div class="certificate-image">
+            <img src="certificate2.jpg"
+                 alt="Certificate 2">
 
-                <img
-                    src="images/certificate2.jpg"
-                    alt="Python Essentials 1 Certificate"
-                >
-
-            </div>
-
-            <div class="certificate-content">
-
-                <h3>
-                    Python Essentials 1
-                </h3>
-
-                <p>
-                    Cisco Networking Academy
-                </p>
-
+            <div class="certificate-info">
+                <h3>Signals and Systems</h3>
+                <p>Scaler Certification</p>
             </div>
 
         </div>
 
 
-        <!-- Certificate 3 -->
-
         <div class="certificate-card">
 
-            <div class="certificate-image">
+            <img src="certificate3.jpg"
+                 alt="Certificate 3">
 
-                <img
-                    src="images/certificate3.jpg"
-                    alt="Community Service Certificate"
-                >
-
-            </div>
-
-            <div class="certificate-content">
-
-                <h3>
-                    Community Service
-                </h3>
-
-                <p>
-                    White Volunteer's Foundation
-                </p>
-
+            <div class="certificate-info">
+                <h3>Python and SQL for Data Science</h3>
+                <p>Online Certification</p>
             </div>
 
         </div>
@@ -469,251 +694,116 @@
 </section>
 
 
-<!-- ================= PROJECTS ================= -->
-
-<section id="projects" class="section projects">
+<!-- PROJECTS -->
+<section id="projects">
 
     <div class="section-title">
-
         <h2>My Projects</h2>
-
-        <div class="underline"></div>
-
+        <div class="line"></div>
     </div>
 
+    <div class="projects-grid">
 
-    <div class="projects-container">
-
-
-        <!-- PROJECT 1 -->
 
         <div class="project-card">
 
-            <div class="project-image">
+            <img src="project1.jpg"
+                 alt="UART Communication Project">
 
-                <img
-                    src="images/project1.jpg"
-                    alt="Smart Robot Car"
-                >
+            <div class="project-info">
 
-            </div>
-
-            <div class="project-content">
-
-                <h3>
-                    Smart Robot Car
-                </h3>
-
-                <p class="project-subtitle">
-                    ELEGOO UNO Kit V3.0
-                </p>
+                <h3>UART Communication</h3>
 
                 <p>
-                    Designed and developed a smart robotic car to
-                    demonstrate fundamental concepts of robotics
-                    and embedded systems.
+                    Designed and explored UART transmitter and receiver
+                    communication with a focus on reliable serial data
+                    transmission.
                 </p>
 
-                <p>
-                    Implemented line following using IR sensors,
-                    obstacle avoidance using an ultrasonic sensor,
-                    and wireless control using Bluetooth.
-                </p>
-
-                <p>
-                    Used Arduino UNO and L298N motor driver for
-                    sensor processing and motor control.
-                </p>
-
-                <div class="project-tags">
-
-                    <span>Arduino</span>
-                    <span>Embedded C</span>
-                    <span>IR Sensor</span>
-                    <span>Ultrasonic</span>
-                    <span>Bluetooth</span>
-
-                </div>
+                <span class="tag">FPGA</span>
+                <span class="tag">UART</span>
+                <span class="tag">Digital Design</span>
 
             </div>
 
         </div>
 
 
-        <!-- PROJECT 2 -->
-
         <div class="project-card">
 
-            <div class="project-image">
+            <img src="project2.jpg"
+                 alt="Smart Blind Stick">
 
-                <img
-                    src="images/project2.jpg"
-                    alt="Robotic ARM Controller"
-                >
+            <div class="project-info">
 
-            </div>
-
-            <div class="project-content">
-
-                <h3>
-                    Robotic ARM Controller
-                </h3>
-
-                <p class="project-subtitle">
-                    FPGA-Based
-                </p>
+                <h3>Smart Blind Stick</h3>
 
                 <p>
-                    Designed and implemented an FPGA-based robotic
-                    arm control system for precise and programmable
-                    movement.
+                    Arduino-based assistive project using sensors for
+                    obstacle detection and safety alerts.
                 </p>
 
-                <p>
-                    Utilized the Spartan-3AN FPGA development kit
-                    to create control logic for joint movement,
-                    signal timing and coordinated motion.
-                </p>
-
-                <p>
-                    Developed digital control modules using Verilog
-                    for hardware-level robotic arm control.
-                </p>
-
-                <div class="project-tags">
-
-                    <span>FPGA</span>
-                    <span>Verilog</span>
-                    <span>Digital Design</span>
-                    <span>Spartan-3AN</span>
-
-                </div>
+                <span class="tag">Arduino</span>
+                <span class="tag">Sensors</span>
+                <span class="tag">Embedded</span>
 
             </div>
 
         </div>
 
 
-        <!-- PROJECT 3 -->
-
         <div class="project-card">
 
-            <div class="project-image">
+            <img src="project3.jpg"
+                 alt="SRAM Memory Design">
 
-                <img
-                    src="images/project3.jpg"
-                    alt="Smart Bolt System"
-                >
+            <div class="project-info">
 
-            </div>
-
-            <div class="project-content">
-
-                <h3>
-                    Smart Bolt System
-                </h3>
-
-                <p class="project-subtitle">
-                    Predictive Fatigue Detection | IoT & Edge AI
-                </p>
+                <h3>SRAM Memory Design</h3>
 
                 <p>
-                    Designed an ML-based smart bolt system for
-                    real-time structural health and fatigue
-                    monitoring.
+                    Studied and designed SRAM memory cells with emphasis
+                    on digital memory design and verification concepts.
                 </p>
 
-                <p>
-                    Integrated strain gauges and piezoelectric
-                    vibration sensors with ESP32 for sensor
-                    acquisition and wireless communication.
-                </p>
-
-                <p>
-                    Applied regression and SVM classification for
-                    predictive analysis and structural condition
-                    identification.
-                </p>
-
-                <div class="project-tags">
-
-                    <span>IoT</span>
-                    <span>ESP32</span>
-                    <span>Machine Learning</span>
-                    <span>Edge AI</span>
-                    <span>Python</span>
-
-                </div>
+                <span class="tag">VLSI</span>
+                <span class="tag">SRAM</span>
+                <span class="tag">Digital Design</span>
 
             </div>
 
         </div>
+
 
     </div>
 
 </section>
 
 
-<!-- ================= ACHIEVEMENTS ================= -->
-
-<section id="achievements" class="section achievements">
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
 
     <div class="section-title">
-
         <h2>Achievements</h2>
-
-        <div class="underline"></div>
-
+        <div class="line"></div>
     </div>
 
+    <div class="achievements">
 
-    <div class="achievement-container">
-
-
-        <div class="achievement-card">
-
-            <div class="achievement-number">
-                01
-            </div>
-
-            <div>
-
-                <h3>
-                    Techmarathon
-                </h3>
-
-                <p>
-                    Participated in Techmarathon, gaining experience
-                    in technical problem-solving, teamwork and
-                    developing solutions in a competitive environment.
-                </p>
-
-            </div>
-
+        <div class="achievement">
+            <h3>Techmarathon Participation</h3>
+            <p>
+                Participated in Techmarathon conducted by
+                Lovely Professional University.
+            </p>
         </div>
 
-
-        <div class="achievement-card">
-
-            <div class="achievement-number">
-                02
-            </div>
-
-            <div>
-
-                <h3>
-                    120+ Hours of Community Service
-                </h3>
-
-                <p>
-                    Successfully completed more than 120 hours of
-                    community service through White Volunteer's
-                    Foundation, contributing to child welfare,
-                    education and community initiatives.
-                </p>
-
-            </div>
-
+        <div class="achievement">
+            <h3>Continuous Learning</h3>
+            <p>
+                Completed technical courses and certifications
+                in electronics, programming and related areas.
+            </p>
         </div>
 
     </div>
@@ -721,117 +811,58 @@
 </section>
 
 
-<!-- ================= CONTACT ================= -->
-
-<section id="contact" class="section contact">
+<!-- CONTACT -->
+<section id="contact">
 
     <div class="section-title">
-
         <h2>Contact Me</h2>
-
-        <div class="underline"></div>
-
+        <div class="line"></div>
     </div>
 
+    <div class="contact-box">
 
-    <div class="contact-container">
-
-
-        <div class="contact-card">
-
-            <div class="contact-icon">
-                ✉
-            </div>
-
-            <h3>
-                Email
-            </h3>
-
-            <p>
-                bshanmukha116@gmail.com
-            </p>
-
-            <a
-                href="mailto:bshanmukha116@gmail.com"
-                class="contact-btn"
-            >
-                Send Email
+        <p>
+            📧 Email:
+            <a href="mailto:YOUR_EMAIL@gmail.com">
+                YOUR_EMAIL@gmail.com
             </a>
+        </p>
 
-        </div>
-
-
-        <div class="contact-card">
-
-            <div class="contact-icon">
-                GH
-            </div>
-
-            <h3>
-                GitHub
-            </h3>
-
-            <p>
-                bshanmukha0104
-            </p>
-
-            <a
-                href="https://github.com/bshanmukha0104"
-                target="_blank"
-                class="contact-btn"
-            >
-                Visit GitHub
+        <p>
+            📱 Phone:
+            <a href="tel:+919010951555">
+                +91 9010951555
             </a>
+        </p>
 
-        </div>
-
-
-        <div class="contact-card">
-
-            <div class="contact-icon">
-                in
-            </div>
-
-            <h3>
-                LinkedIn
-            </h3>
-
-            <p>
-                B Shanmukha Narasimha
-            </p>
-
-            <a
-                href="https://www.linkedin.com/in/bellamkonda-shanmukha-2b7313385"
-                target="_blank"
-                class="contact-btn"
-            >
-                Visit LinkedIn
+        <p>
+            💻 GitHub:
+            <a href="https://github.com/bshanmukha0104-png"
+               target="_blank">
+                github.com/bshanmukha0104-png
             </a>
+        </p>
 
-        </div>
+        <p>
+            🔗 LinkedIn:
+            <a href="#" target="_blank">
+                Add your LinkedIn profile
+            </a>
+        </p>
 
     </div>
 
 </section>
 
 
-<!-- ================= FOOTER ================= -->
-
+<!-- FOOTER -->
 <footer>
 
     <p>
-        © 2026 B Shanmukha Narasimha
-    </p>
-
-    <p>
-        B.Tech ECE (VLSI) Student
+        © 2026 B Shanmukha Narasimha | B.Tech ECE (VLSI) Student
     </p>
 
 </footer>
 
-
-<script src="script.js"></script>
-
 </body>
-
 </html>
